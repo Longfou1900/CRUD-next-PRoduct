@@ -2,7 +2,7 @@
 import { countSlice } from '@/features/countSlice/countSlice';
 import { ecommerceApi } from '@/services/ecommerce';
 import {configureStore} from '@reduxjs/toolkit'
-
+// import {authApi} from 'services/auth'
 // set up the store
 export const makeStore = () => {
   return configureStore({

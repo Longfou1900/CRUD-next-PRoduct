@@ -1,6 +1,6 @@
 "use client"
 import { useState } from "react";
-import { columns } from "@/components/tables/Columns";
+import { useProductColumns } from "@/components/tables/Columns";
 import { DataTable } from "@/components/tables/TableComponent";
 import { ViewProductDetail } from "@/components/ui/view-detail-product";
 import { useGetAllProductQuery } from "@/services/ecommerce";
@@ -13,6 +13,7 @@ export default function DataTablePage() {
   const tableData = Array.isArray(data?.content) ? data?.content : [];
 
   const [selectedUuid, setSelectedUuid] = useState<string | null>(null);
+   const columns = useProductColumns((uuid) => setSelectedUuid(uuid));
 
   const handleViewDetail = (uuid: string) => {
     setSelectedUuid(uuid);
@@ -25,8 +26,10 @@ export default function DataTablePage() {
   return (
     <div className="container mx-auto py-10">
       <DataTable
-        columns={columns({ onViewDetail: handleViewDetail })}
+        // columns={columns({ onViewDetail: handleViewDetail })} 
+        columns={columns}
         data={tableData}
+        onViewDetail={handleViewDetail}
       />
 
       {/* Modal */}
