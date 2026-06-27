@@ -1,119 +1,70 @@
-import {
-  CreateProductType,
-  ProductResponse,
-  ProductType,
-  UpdateProductType,
-} from "@/lib/products";
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-export const ecommerceApi = createApi({
-  reducerPath: "ecommerceApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: `${process.env.NEXT_PUBLIC_ISHOP_BASE_URL}`,
-  }),
-  endpoints: (builder) => ({
+import { CreateProductType, ProductResponse, ProductType, UpdateProductType } from '@/lib/products';
+import {createApi, fetchBaseQuery} from '@reduxjs/toolkit/query/react'
+
+
+export const ecommerceApi= createApi({
+  reducerPath: 'ecommerceApi',
+  baseQuery: fetchBaseQuery({baseUrl: `${process.env.NEXT_PUBLIC_ISHOP_BASE_URL}`}),
+    tagTypes: ["Products"],
+
+  endpoints: (builder)=>({
     // getAllProducts
-    getAllProduct: builder.query<
-      ProductResponse,
-      { page: number; size: number }
-    >({
-      query: ({ page, size }) => `/products?page=${page}&size=${size}`,
-    }),
+     getAllProduct: builder.query<ProductResponse,{page:number,size:number}>({
+      query: ({page, size}) => `/products?page=${page}&size=${size}`,
+       providesTags: ["Products"]
+     }),
     //  getProductByUUid
     getProductByUuid: builder.query<ProductType, string>({
       query: (uuid: string) => ({
-        url: `/products/${uuid}`,
-      }),
+        url: `/products/${uuid}`,providesTags: ["Products"]
+      })
     }),
     // create Product
-    createProduct: builder.mutation<CreateProductType, unknown>({
-      query: ({ newProduct, accessToken }) => ({
-        url: `/products`,
-        method: "POST",
-        headers: {
-          "content-type": "application/json",
-          authorization: `bearer ${accessToken}`,
-        },
-        body: newProduct,
+    createProduct : builder.mutation<CreateProductType,unknown,unknown>({
+      query: (newProduct:CreateProductType)=> ({
+         url: `/products`,
+         method: 'POST',
+         headers: {
+          'content-type': 'application/json',
+          Authorization: `bearer ${process.env.NEXT_PUBLIC_ACCESS_TOKEN}`
+         },
+         body: newProduct
       }),
+            invalidatesTags: ["Products"]
     }),
-
-    // update Product
-    // updateProduct : builder.mutation<UpdateProductType,unknown>({
-    //   query: ({updateProduct,uuid, accessToken})=> ({
-    //      url: `/products/${uuid}`,
-    //      method: 'PUT',
-    //      headers: {
-    //       'content-type': 'application/json',
-    //       'authorization': `bearer ${accessToken}`
-    //      },
-    //      body: updateProduct
-    //   })
-    // }),
     updateProduct: builder.mutation<
-      UpdateProductType,
-      { updateProduct: UpdateProductType; uuid: string; accessToken: string }
-    >({
-      query: ({ updateProduct, uuid, accessToken }) => ({
+      ProductType, 
+      { uuid: string; data: UpdateProductType }>({
+      query: ({ uuid, data }) => ({
         url: `/products/${uuid}`,
         method: "PUT",
-        headers: {
-          "content-type": "application/json",
-          authorization: `bearer ${accessToken}`,
-        },
-        body: updateProduct,
+           headers: {
+            "Content-Type": "application/json",
+            Authorization: `bearer ${process.env.NEXT_PUBLIC_ACCESS_TOKEN}`,
+          },
+        body: data,
       }),
+            invalidatesTags: ["Products"]
     }),
-
-    // delete Product
-    deleteProductByUUID: builder.mutation<
-      string,
-      {
-        uuid: string;
-        accessToken: string;
-      }
-    >({
-      query: ({ uuid, accessToken }) => ({
+    deleteProduct: builder.mutation<void, string>({
+      query: (uuid) => ({
         url: `/products/${uuid}`,
-        method: "DELETE",
-        headers: {
-          authorization: `Bearer ${accessToken}`,
-        },
+          method: "DELETE",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `bearer ${process.env.NEXT_PUBLIC_ACCESS_TOKEN}`,
+          },
       }),
-    }),
-
-    // create Product
-    // createProduct : builder.mutation<CreateProductType,unknown,unknown>({
-    //   query: (newProduct:CreateProductType)=> ({
-    //      url: `/products`,
-    //      method: 'POST',
-    //      headers: {
-    //       'content-type': 'application/json',
-    //       'authorization': `bearer ${process.env.NEXT_PUBLIC_ACCESS_TOKEN}`
-    //      },
-    //      body: newProduct
-    //   })
-    // })
-
-    // // update Product (Added this for your update functionality)
-    // updateProduct: builder.mutation<ProductType, { uuid: string; updatedProduct: Partial<CreateProductType> }>({
-    //   query: ({ uuid, updatedProduct }) => ({
-    //     url: `/products/${uuid}`,
-    //     method: 'PATCH', // Or 'PUT' depending on your backend API design
-    //     headers: {
-    //       'content-type': 'application/json',
-    //       'authentication': `bearer ${process.env.NEXT_PUBLIC_ACCESS_TOKEN || process.env.ACCESS_TOKEN}`,
-    //     },
-    //     body: updatedProduct,
-    //   }),
-    // }),
-  }),
-});
+            invalidatesTags: ["Products"]
+    })
+  })
+})
 
 export const {
-  useGetAllProductQuery,
-  useGetProductByUuidQuery,
-  useCreateProductMutation,
-  useUpdateProductMutation,
-  useDeleteProductByUUIDMutation,
+ useGetAllProductQuery,
+ useGetProductByUuidQuery, 
+ useCreateProductMutation,
+ useDeleteProductMutation,
+ useUpdateProductMutation
 } = ecommerceApi;

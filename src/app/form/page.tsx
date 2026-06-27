@@ -1,10 +1,11 @@
-// import FormexampleComponent from '@/components/example-form/form-example'
-// import React from 'react'
+import LoginForm from '@/components/example-form/form-exampleComponent'
+import { FileUploadFillProgressDemo } from '@/components/example-form/UploadFile'
 
-// export default function FormTestPage() {
-//   return (
-//     <div>
-//         <FormexampleComponent/>
-//     </div>
-//   )
-// }
+export default function FormTestPage() {
+  return (
+    <div>
+        <LoginForm/>
+        <FileUploadFillProgressDemo/>
+    </div>
+  )
+}

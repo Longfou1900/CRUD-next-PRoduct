@@ -3,7 +3,8 @@ import { useState } from "react";
 import { useProductColumns } from "@/components/tables/Columns";
 import { DataTable } from "@/components/tables/TableComponent";
 import { ViewProductDetail } from "@/components/ui/view-detail-product";
-import { useGetAllProductQuery } from "@/services/ecommerce";
+import { useGetAllProductQuery } from "@/services/ecommerce1";
+// import { useGetAllProductQuery } from "@/services/ecommerce";
 
 export default function DataTablePage() {
   const { data } = useGetAllProductQuery({
